@@ -60,6 +60,20 @@ alias ffogg='ffmpeg -i "$1" -c:a libopus -b:a 128k "${1%.*}.ogg"'
 alias ffcut='ffmpeg -ss "$1" -to "$2" -i "$3" -c copy output.mp4'
 alias ffopus='ffmpeg -i "$1" -c:a libopus -b:a 96k -vbr on -compression_level 10 "${1%.*}.ogg"'
 
+rozpakuj() {
+    f="$1"
+    case "$f" in
+        *.zip) unzip "$f" ;;
+        *.7z) 7z x "$f" ;;
+        *.rar) unrar x "$f" ;;
+        *.tar) tar -xf "$f" ;;
+        *.tar.gz|*.tgz) tar -xzf "$f" ;;
+        *.tar.xz) tar -xJf "$f" ;;
+        *.tar.bz2) tar -xjf "$f" ;;
+        *) echo "Nie znam formatu: $f" ;;
+    esac
+}
+
 alias meta='exiftool -a -G1 -s'
 alias jerr='journalctl -p err -b --no-pager'
 alias eurofs='python3 ~/scripts/predict_europe_fs.py'
@@ -180,3 +194,66 @@ cutvideo() {
 }
 
 export PATH="$HOME/bin:$HOME/.local/bin:$PATH"
+
+# ───────────────────────────────────────────────
+# FZF – podstawowa konfiguracja
+# ───────────────────────────────────────────────
+
+# Kolory (ładne, czytelne)
+export FZF_DEFAULT_OPTS="
+  --height=40%
+  --layout=reverse
+  --border
+  --preview-window=right:60%
+  --color=fg:#d0d0d0,bg:#1a1a1a,hl:#5f87ff
+  --color=fg+:#ffffff,bg+:#303030,hl+:#5f87ff
+  --color=info:#afaf87,prompt:#5f87ff,pointer:#ff5f5f
+  --color=marker:#ff5f5f,spinner:#5f87ff,header:#87afaf
+"
+
+# ───────────────────────────────────────────────
+# Fuzzy completion + Ctrl+R (historia)
+# ───────────────────────────────────────────────
+
+# Włączenie fuzzy completion
+source /usr/share/fzf/shell/completion.zsh 2>/dev/null
+
+# Włączenie skrótów klawiszowych (Ctrl+R, Alt+C, Alt+I)
+source /usr/share/fzf/shell/key-bindings.zsh 2>/dev/null
+
+# ───────────────────────────────────────────────
+# Alias: wyszukaj plik i otwórz w Vimie
+# ───────────────────────────────────────────────
+alias vf='vim "$(fd | fzf)"'
+
+# Alias: wyszukaj katalog i wejdź
+alias cf='cd "$(fd -t d | fzf)"'
+
+# Alias: historia przez fzf
+alias hf='history | fzf'
+
+# ───────────────────────────────────────────────
+# Ripgrep + fzf – wyszukiwanie treści w projektach
+# ───────────────────────────────────────────────
+rgg() {
+  rg --line-number --no-heading "$1" | fzf --preview "bat --style=numbers --color=always {1} --line-range {2}:"
+}
+
+# ───────────────────────────────────────────────
+# Git + fzf – wybór gałęzi
+# ───────────────────────────────────────────────
+gbr() {
+  git branch | sed 's/* //' | fzf | xargs git checkout
+}
+
+# Git + fzf – wybór commita
+gco() {
+  git log --oneline | fzf | awk '{print $1}' | xargs git checkout
+}
+
+# Git + fzf – wybór pliku ze statusu
+gst() {
+  git status --short | fzf | awk '{print $2}'
+}
+
+

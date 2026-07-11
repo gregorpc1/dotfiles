@@ -307,7 +307,6 @@ device-mapper-libs
 device-mapper-persistent-data
 diffutils
 digikam
-digikam-gmic-qt
 digikam-libs
 djvulibre-libs
 dmidecode
@@ -350,6 +349,7 @@ elfutils-libs
 emacs-filesystem
 enblend
 enchant2
+enchant2-aspell
 epiphany-runtime
 espeak-ng
 ethtool
@@ -371,6 +371,7 @@ f44-backgrounds-base
 f44-backgrounds-gnome
 faad2-libs
 fastfetch
+fd-find
 fdk-aac-free
 fdk-aac-free
 fedora-gpg-keys
@@ -436,6 +437,7 @@ fwupd
 fwupd-efi
 fwupd-plugin-modem-manager
 fwupd-plugin-uefi-capsule-data
+fzf
 gamemode
 gamemode
 game-music-emu
@@ -760,6 +762,7 @@ javascriptcoregtk6.0
 jbig2dec-libs
 jbigkit-libs
 jbigkit-libs
+jemalloc
 jetbrains-mono-fonts
 jetbrains-mono-fonts-all
 jetbrains-mono-nl-fonts
