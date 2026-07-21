@@ -333,7 +333,6 @@ duktape
 duktape
 e2fsprogs
 e2fsprogs-libs
-ebook-tools-libs
 ed
 efibootmgr
 efi-filesystem
@@ -374,6 +373,7 @@ fastfetch
 fd-find
 fdk-aac-free
 fdk-aac-free
+fdupes
 fedora-gpg-keys
 fedora-logos
 fedora-release-cinnamon
