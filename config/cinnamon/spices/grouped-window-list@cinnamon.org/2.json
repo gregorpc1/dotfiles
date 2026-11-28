@@ -42,7 +42,7 @@
             "title": "Behavior",
             "keys": [
                 "group-apps",
-                "scroll-behavior",
+                "list-scroll-behavior",
                 "left-click-action",
                 "middle-click-action",
                 "show-all-workspaces",
@@ -67,7 +67,8 @@
                 "launcher-animation-effect",
                 "enable-window-count-badges",
                 "enable-notification-badges",
-                "enable-app-button-dragging"
+                "enable-app-button-dragging",
+                "enable-click-to-slide"
             ]
         },
         "thumbnailsSection": {
@@ -100,7 +101,6 @@
             "title": "",
             "keys": [
                 "show-recent",
-                "autostart-menu-item",
                 "monitor-move-all-windows"
             ]
         }
@@ -111,16 +111,17 @@
         "description": "Group windows by application",
         "value": true
     },
-    "scroll-behavior": {
+    "list-scroll-behavior": {
         "type": "combobox",
-        "default": 1,
+        "default": 4,
         "description": "Mouse wheel scroll action",
         "options": {
             "None": 1,
             "Cycle apps": 2,
-            "Cycle windows": 3
+            "Cycle windows": 3,
+            "Slide app list": 4
         },
-        "value": 1
+        "value": 4
     },
     "left-click-action": {
         "type": "combobox",
@@ -230,6 +231,13 @@
         "default": true,
         "description": "Enable app button dragging",
         "value": true
+    },
+    "enable-click-to-slide": {
+        "type": "checkbox",
+        "default": false,
+        "description": "Enable click to slide when slide buttons are visible",
+        "tooltip": "When enabled, clicking the slide buttons at either end of the app list will scroll the list in that direction. When disabled, the list will scroll when the mouse pointer hovers over the slide buttons.",
+        "value": false
     },
     "thumbnail-scroll-behavior": {
         "type": "checkbox",
@@ -345,12 +353,6 @@
         "description": "Show recent items",
         "value": true
     },
-    "autostart-menu-item": {
-        "type": "checkbox",
-        "default": false,
-        "description": "Show autostart option",
-        "value": false
-    },
     "monitor-move-all-windows": {
         "type": "checkbox",
         "default": true,
@@ -364,13 +366,15 @@
             "nemo.desktop",
             "org.mozilla.firefox.desktop",
             "net.thunderbird.Thunderbird.desktop",
-            "org.gnome.Terminal.desktop"
+            "org.x.velocitty.desktop"
         ],
         "value": [
             "nemo.desktop",
             "org.mozilla.firefox.desktop",
-            "kitty.desktop"
+            "kitty.desktop",
+            "org.zim_wiki.Zim.desktop",
+            "org.gnome.GPaste.Ui.desktop"
         ]
     },
-    "__md5__": "ab8205f4115440aaf9f5e91f24673d08"
+    "__md5__": "edbde4e808432f896d06ccb4cafe341e"
 }

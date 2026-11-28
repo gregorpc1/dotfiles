@@ -174,13 +174,15 @@
         "type": "generic",
         "default": [],
         "value": [
-            "org.zim_wiki.Zim.desktop",
-            "org.gnome.Sudoku.desktop",
             "org.gnome.Mahjongg.desktop",
+            "org.zim_wiki.Zim.desktop",
             "org.ksnip.ksnip.desktop",
-            "org.gnome.Calculator.desktop",
-            "org.gnome.Calendar.desktop",
+            "blueman-manager.desktop",
             "org.kde.kdeconnect.app.desktop",
+            "org.gnome.Sudoku.desktop",
+            "org.gnome.Calculator.desktop",
+            "org.x.editor.desktop",
+            "org.gnome.Calendar.desktop",
             "cinnamon-settings.desktop",
             "org.gnome.Software.desktop",
             "org.gnome.DiskUtility.desktop",
@@ -188,12 +190,10 @@
             "cinnamon-settings-themes.desktop",
             "cinnamon-settings-info.desktop",
             "org.mozilla.firefox.desktop",
-            "org.x.editor.desktop",
             "org.kde.digikam.desktop",
             "recoll-searchgui.desktop",
             "btop.desktop",
-            "cinnamon-settings-privacy.desktop",
-            "onlyoffice-desktopeditors.desktop"
+            "cinnamon-settings-privacy.desktop"
         ]
     },
     "search-start-folder": {
